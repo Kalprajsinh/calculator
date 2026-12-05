@@ -1,11 +1,22 @@
-#include<stdlib.h>  
-void main ()  
+#include<stdio.h>
+#include<stdlib.h>
+
+int power(int base, int exponent)
+{
+    int result = 1;
+    int i;
+    for (i = 0; i < exponent; i++)
+        result *= base;
+    return result;
+}
+
+int main(void)
 {  
     char c;  
     int x,y,z,v;    
     do
     {  
-    printf("\n1.for +\n2.for -\n3.for *\n4.for /\n");
+    printf("\n1.for +\n2.for -\n3.for *\n4.for /\n5.for power\n");
     scanf("%d",&z);
     printf("enter 2 number");
     
@@ -22,14 +33,22 @@ void main ()
         case 3 :   
         printf("%d * %d = %d",x,y,x*y);   
         break;  
-        case 4 :   
-        printf("%d / %d = %d",x,y,x/y);   
-        break;  
+        case 4 :
+        printf("%d / %d = %d",x,y,x/y);
+        break;
+        case 5 :
+        if (y < 0)
+            printf("power supports non-negative integer exponents only");
+        else
+            printf("%d ^ %d = %d",x,y,power(x,y));
+        break;
         default:   
         printf("please enter valid choice");      
     }  
     printf("\ndo you want to enter more?");   
     scanf("%d",&v);  
     scanf("%c",&c);  
-    }while(c=='y');  
-} 
+    }while(c=='y');
+
+    return 0;
+}
